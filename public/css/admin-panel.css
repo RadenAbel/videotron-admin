@@ -1,0 +1,555 @@
+/*
+ * Videotron Admin - tema ala shadcn / AdminCN (palet netral zinc).
+ * CSS biasa (tanpa build Tailwind), dimuat lewat render hook di AdminPanelProvider.
+ * Selector mengikuti class bawaan Filament 5 (fi-*).
+ */
+
+/* ======================================================================
+   Token warna
+   ====================================================================== */
+
+:root {
+    --vt-bg: #ffffff;
+    --vt-fg: #09090b;
+    --vt-muted: #71717a;
+    --vt-border: #e4e4e7;
+    --vt-sidebar: #fafafa;
+    --vt-sidebar-fg: #3f3f46;
+    --vt-accent: #f4f4f5;
+    --vt-accent-fg: #18181b;
+    --vt-mark-bg: #18181b;
+    --vt-mark-fg: #fafafa;
+    --vt-radius: 0.625rem;
+    --vt-header-h: 4rem;
+}
+
+.dark {
+    --vt-bg: #0a0a0a;
+    --vt-fg: #fafafa;
+    --vt-muted: #a1a1aa;
+    --vt-border: rgba(255, 255, 255, 0.1);
+    --vt-sidebar: #171717;
+    --vt-sidebar-fg: #d4d4d8;
+    --vt-accent: #262626;
+    --vt-accent-fg: #fafafa;
+    --vt-mark-bg: #fafafa;
+    --vt-mark-fg: #18181b;
+}
+
+/* Tombol utama hitam seperti shadcn (mode terang) */
+html:not(.dark) {
+    --primary-500: #3f3f46;
+    --primary-600: #18181b;
+    --primary-700: #09090b;
+}
+
+/* ======================================================================
+   Kerangka halaman
+   ====================================================================== */
+
+.fi-body {
+    background: var(--vt-bg);
+    color: var(--vt-fg);
+}
+
+/* Tombol hamburger bawaan disembunyikan: diganti tombol di header */
+.fi-layout-sidebar-toggle-btn-ctn,
+.fi-sidebar-open-collapse-sidebar-btn,
+.fi-sidebar-close-collapse-sidebar-btn {
+    display: none !important;
+}
+
+/* Breadcrumb bawaan di atas judul disembunyikan: sudah tampil di header */
+.fi-header .fi-breadcrumbs {
+    display: none !important;
+}
+
+.fi-page-header-main-ctn {
+    padding-block: 1.5rem;
+    gap: 1.5rem;
+}
+
+.fi-header-heading {
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+/* Kartu: border tipis, tanpa bayangan */
+.fi-section,
+.fi-ta-ctn,
+.fi-wi-stats-overview-stat,
+.fi-wi-widget > .fi-section {
+    border-radius: calc(var(--vt-radius) + 0.25rem) !important;
+    box-shadow: 0 0 0 1px var(--vt-border) !important;
+}
+
+/* ======================================================================
+   Header area konten
+   ====================================================================== */
+
+.vt-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    height: var(--vt-header-h);
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+    background: color-mix(in srgb, var(--vt-bg) 85%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--vt-border);
+}
+
+@media (min-width: 768px) {
+    .vt-header {
+        margin-inline: -1.5rem;
+        padding-inline: 1.5rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .vt-header {
+        margin-inline: -2rem;
+        padding-inline: 1.5rem;
+    }
+}
+
+.vt-header-start,
+.vt-header-end {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.vt-header-sep {
+    width: 1px;
+    height: 1rem;
+    margin-inline: 0.25rem;
+    background: var(--vt-border);
+}
+
+.vt-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex-shrink: 0;
+    border-radius: calc(var(--vt-radius) - 0.125rem);
+    color: var(--vt-fg);
+    background: transparent;
+    transition: background-color 0.15s ease;
+}
+
+.vt-icon-btn:hover {
+    background: var(--vt-accent);
+}
+
+.vt-icon-btn:focus-visible {
+    outline: 2px solid var(--vt-muted);
+    outline-offset: 2px;
+}
+
+.vt-icon-btn svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+.vt-crumbs {
+    min-width: 0;
+}
+
+.vt-crumbs ol {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.875rem;
+    color: var(--vt-muted);
+}
+
+.vt-crumbs li {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-width: 0;
+}
+
+.vt-crumbs a,
+.vt-crumbs span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.vt-crumbs a {
+    color: var(--vt-muted);
+    transition: color 0.15s ease;
+}
+
+.vt-crumbs a:hover {
+    color: var(--vt-fg);
+}
+
+.vt-crumbs [aria-current="page"] {
+    color: var(--vt-fg);
+    font-weight: 500;
+}
+
+.vt-crumb-sep {
+    width: 0.875rem;
+    height: 0.875rem;
+    flex-shrink: 0;
+}
+
+@media (max-width: 639px) {
+    .vt-crumb-hide-mobile {
+        display: none !important;
+    }
+}
+
+/* Pencarian global di header */
+.vt-header-search {
+    position: relative;
+    width: 16rem;
+}
+
+.vt-header-search .fi-global-search-ctn,
+.vt-header-search .fi-global-search {
+    width: 100%;
+}
+
+.vt-header-search .fi-input-wrp {
+    border-radius: calc(var(--vt-radius) - 0.125rem);
+    box-shadow: 0 0 0 1px var(--vt-border);
+    background: var(--vt-bg);
+}
+
+.vt-header-search .fi-global-search-results-ctn {
+    inset-inline-start: auto;
+    inset-inline-end: 0;
+    width: min(24rem, calc(100vw - 2rem));
+}
+
+@media (max-width: 767px) {
+    .vt-header-search {
+        width: 10rem;
+    }
+}
+
+@media (max-width: 479px) {
+    .vt-header-search {
+        display: none;
+    }
+}
+
+/* Avatar menu user di header */
+.vt-user-menu {
+    display: flex;
+    align-items: center;
+}
+
+.vt-header .fi-user-menu-trigger {
+    border-radius: 999px;
+}
+
+.vt-header .fi-avatar {
+    width: 2rem;
+    height: 2rem;
+}
+
+/* ======================================================================
+   Sidebar
+   ====================================================================== */
+
+.fi-main-sidebar {
+    background: var(--vt-sidebar) !important;
+    border-inline-end: 1px solid var(--vt-border);
+}
+
+@media (min-width: 1024px) {
+    .fi-main-sidebar {
+        transition: transform 0.2s ease, width 0.2s ease !important;
+    }
+}
+
+.fi-main-sidebar .fi-sidebar-header {
+    height: var(--vt-header-h);
+    padding-inline: 1rem !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.fi-main-sidebar .fi-sidebar-header .fi-logo {
+    margin-inline-start: 0 !important;
+}
+
+.fi-main-sidebar .fi-sidebar-nav {
+    padding: 0.75rem 0.75rem 1.5rem;
+    gap: 1.25rem;
+    scrollbar-width: thin;
+}
+
+.fi-main-sidebar .fi-sidebar-nav-groups {
+    margin-inline: 0;
+    gap: 1.25rem;
+}
+
+/* Label grup: kecil, kapital, abu */
+.fi-main-sidebar .fi-sidebar-group-btn {
+    padding: 0 0.5rem;
+    min-height: 2rem;
+}
+
+.fi-main-sidebar .fi-sidebar-group-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--vt-muted);
+}
+
+.fi-main-sidebar .fi-sidebar-group-btn .fi-icon,
+.fi-main-sidebar .fi-sidebar-group-collapse-btn {
+    color: var(--vt-muted);
+}
+
+.fi-main-sidebar .fi-sidebar-group-items {
+    gap: 0.125rem;
+}
+
+/* Item menu */
+.fi-main-sidebar .fi-sidebar-item-btn {
+    justify-content: flex-start;
+    gap: 0.625rem;
+    min-height: 2rem;
+    padding: 0.375rem 0.5rem;
+    border-radius: calc(var(--vt-radius) - 0.125rem);
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.fi-main-sidebar .fi-sidebar-item-btn > .fi-icon {
+    width: 1rem;
+    height: 1rem;
+    color: var(--vt-sidebar-fg);
+}
+
+.fi-main-sidebar .fi-sidebar-item-label {
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--vt-sidebar-fg);
+}
+
+.fi-main-sidebar .fi-sidebar-item.fi-sidebar-item-has-url > .fi-sidebar-item-btn:hover,
+.fi-main-sidebar .fi-sidebar-item.fi-sidebar-item-has-url > .fi-sidebar-item-btn:focus-visible {
+    background: var(--vt-accent);
+}
+
+.fi-main-sidebar .fi-sidebar-item.fi-sidebar-item-has-url > .fi-sidebar-item-btn:hover > .fi-sidebar-item-label,
+.fi-main-sidebar .fi-sidebar-item.fi-sidebar-item-has-url > .fi-sidebar-item-btn:hover > .fi-icon {
+    color: var(--vt-accent-fg);
+}
+
+/* Item aktif: latar abu muda, teks tegas */
+.fi-main-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+    background: var(--vt-accent);
+}
+
+.fi-main-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-icon,
+.fi-main-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-sidebar-item-label {
+    color: var(--vt-accent-fg);
+}
+
+.fi-main-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-sidebar-item-label {
+    font-weight: 500;
+}
+
+/* Badge jumlah: pill kecil seperti badge "Pro" */
+.fi-main-sidebar .fi-sidebar-item-badge-ctn .fi-badge {
+    min-height: 1.25rem;
+    padding: 0 0.4rem;
+    border-radius: 0.375rem;
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--vt-sidebar-fg);
+    background: var(--vt-accent);
+    box-shadow: 0 0 0 1px var(--vt-border);
+}
+
+/* Kolom pencarian global di sidebar */
+.fi-main-sidebar .fi-sidebar-header-controls::after {
+    display: none;
+}
+
+.fi-main-sidebar .fi-sidebar-header-controls {
+    padding-inline: 0.75rem;
+}
+
+/* ======================================================================
+   Brand di kepala sidebar
+   ====================================================================== */
+
+.vt-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    height: 100%;
+}
+
+.vt-brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    flex-shrink: 0;
+    border-radius: calc(var(--vt-radius) - 0.125rem);
+    color: var(--vt-mark-fg);
+    background: var(--vt-mark-bg);
+}
+
+.vt-brand-mark svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+.vt-brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+}
+
+.vt-brand-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--vt-fg);
+}
+
+.vt-brand-sub {
+    font-size: 0.75rem;
+    color: var(--vt-muted);
+}
+
+/* ======================================================================
+   Pratinjau media
+   ====================================================================== */
+
+.vt-media-preview {
+    display: grid;
+    gap: 1rem;
+}
+
+.vt-media-el {
+    display: block;
+    width: 100%;
+    max-height: 65vh;
+    object-fit: contain;
+    border-radius: var(--vt-radius);
+    background: #000;
+}
+
+.vt-media-empty {
+    padding: 2rem;
+    text-align: center;
+    color: var(--vt-muted);
+}
+
+.vt-media-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+    gap: 0.75rem;
+    margin: 0;
+}
+
+.vt-media-meta dt {
+    font-size: 0.75rem;
+    color: var(--vt-muted);
+}
+
+.vt-media-meta dd {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--vt-fg);
+    word-break: break-all;
+}
+
+/* ======================================================================
+   Sidebar diciutkan (rail ikon) — hanya desktop
+   ====================================================================== */
+
+.vt-brand-mini {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.vt-brand-mini .vt-brand-mark {
+    width: 2.25rem;
+    height: 2.25rem;
+}
+
+@media (min-width: 1024px) {
+    .fi-body-has-sidebar-collapsible-on-desktop .fi-main-sidebar:not(.fi-sidebar-open) .fi-sidebar-header {
+        justify-content: center;
+        padding-inline: 0 !important;
+    }
+
+    .fi-body-has-sidebar-collapsible-on-desktop .fi-main-sidebar:not(.fi-sidebar-open) .fi-sidebar-nav {
+        padding-inline: 0.75rem;
+        align-items: center;
+    }
+
+    .fi-body-has-sidebar-collapsible-on-desktop .fi-main-sidebar:not(.fi-sidebar-open) .fi-sidebar-nav-groups {
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .fi-body-has-sidebar-collapsible-on-desktop .fi-main-sidebar:not(.fi-sidebar-open) .fi-sidebar-item-btn {
+        justify-content: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        padding: 0;
+    }
+
+    .fi-body-has-sidebar-collapsible-on-desktop .fi-main-sidebar:not(.fi-sidebar-open) .fi-sidebar-item-btn > .fi-icon {
+        width: 1.125rem;
+        height: 1.125rem;
+    }
+
+    /* Pemisah tipis antar grup saat label grup tersembunyi */
+    .fi-body-has-sidebar-collapsible-on-desktop .fi-main-sidebar:not(.fi-sidebar-open) .fi-sidebar-group + .fi-sidebar-group {
+        padding-top: 0.5rem;
+        border-top: 1px solid var(--vt-border);
+    }
+}
+
+/* Logo mini tidak dipakai di mobile (sidebar mobile berupa panel geser penuh) */
+@media (max-width: 1023px) {
+    .vt-brand-mini {
+        display: none !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fi-main-sidebar,
+    .fi-main-sidebar * {
+        transition: none !important;
+    }
+}
+
+/* ------------------------------------------------------------------
+   Tab sub-navigasi halaman (Detail · Ubah · Konten): rata kiri
+   ------------------------------------------------------------------ */
+.fi-page-sub-navigation-tabs,
+.fi-page-sub-navigation-tabs.fi-tabs {
+    margin-inline-start: 0 !important;
+    margin-inline-end: auto !important;
+    justify-content: flex-start !important;
+}
